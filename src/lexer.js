@@ -34,6 +34,8 @@ export const TokenType = {
   NOT_EQUAL: 'NOT_EQUAL', // !=
   LESS_THAN: 'LESS_THAN', // <
   GREATER_THAN: 'GREATER_THAN', // >
+  LESS_THAN_EQUAL: 'LESS_THAN_EQUAL', // <=
+  GREATER_THAN_EQUAL: 'GREATER_THAN_EQUAL', // >=
 
   // 分隔符
   SEMICOLON: 'SEMICOLON', // ;
@@ -265,6 +267,18 @@ export class Lexer {
         this.advance();
         this.advance();
         return new Token(TokenType.NOT_EQUAL, '!=', line, column);
+      }
+
+      if (this.current_char === '<' && this.peek() === '=') {
+        this.advance();
+        this.advance();
+        return new Token(TokenType.LESS_THAN_EQUAL, '<=', line, column);
+      }
+
+      if (this.current_char === '>' && this.peek() === '=') {
+        this.advance();
+        this.advance();
+        return new Token(TokenType.GREATER_THAN_EQUAL, '>=', line, column);
       }
 
       // 单字符 token

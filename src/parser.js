@@ -337,7 +337,7 @@ export class Parser {
   parseRelationalExpression() {
     let left = this.parseAdditiveExpression();
 
-    while (this.match(TokenType.LESS_THAN, TokenType.GREATER_THAN)) {
+    while (this.match(TokenType.LESS_THAN, TokenType.GREATER_THAN, TokenType.LESS_THAN_EQUAL, TokenType.GREATER_THAN_EQUAL)) {
       const operator = this.getCurrentToken().value;
       this.advance();
       const right = this.parseAdditiveExpression();
@@ -538,7 +538,7 @@ export class Parser {
           throw new Error('Expected property name');
         }
 
-         this.consume(TokenType.COLON, 'Expected : after property name');
+        this.consume(TokenType.COLON, 'Expected : after property name');
 
         const value = this.parseExpression();
 
