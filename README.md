@@ -37,12 +37,6 @@
 
 ## 🎯 快速开始
 
-### 安装依赖
-
-```bash
-npm install
-```
-
 ### 运行演示
 
 ```bash
@@ -220,17 +214,3 @@ VariableDeclaration → 在环境中定义变量 x = 42
 - [Crafting Interpreters](https://craftinginterpreters.com/) - 优秀的解释器设计教程
 - [ECMA-262](https://tc39.es/ecma262/) - JavaScript 语言规范
 - [Babel Parser](https://github.com/babel/babel/tree/main/packages/babel-parser) - 生产级 JavaScript 解析器
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 📄 许可证
-
-MIT License
-
----
-
-🎉 **恭喜你完成了一个 JavaScript 引擎的学习之旅！**
-
-这个项目展示了现代编程语言引擎的核心概念。虽然功能相对简单，但它包含了真实 JavaScript 引擎的基本组件。通过学习和扩展这个项目，你将对编译原理、解释器设计和 JavaScript 语言本身有更深入的理解。

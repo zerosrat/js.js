@@ -1,6 +1,6 @@
 {
-  "name": "simple-js-engine",
-  "version": "1.0.0",
+  "name": "js.js",
+  "version": "0.1.0",
   "description": "A simple JavaScript engine written in JavaScript for learning purposes",
   "main": "src/index.js",
   "type": "module",
@@ -8,10 +8,13 @@
     "test": "node test/test-lexer-parser.js",
     "demo": "node demo/demo.js"
   },
-  "keywords": ["javascript", "engine", "interpreter", "compiler", "learning"],
-  "author": "Your Name",
-  "license": "MIT",
-  "devDependencies": {
-    "chalk": "^5.3.0"
-  }
+  "keywords": [
+    "javascript",
+    "engine",
+    "interpreter",
+    "compiler",
+    "learning"
+  ],
+  "author": "zerosrat",
+  "license": "MIT"
 }
