@@ -110,7 +110,9 @@ export class Interpreter {
         return undefined;
       }
     };
-
+    // 注意：这里我们定义了 console 对象，
+    // 但是 JS 引擎（如 V8 or JSC）的全局对象是不包含 console 对象的，这里只是为了方便我们调试看输出
+    // 真实世界的 console 对象是由宿主环境如浏览器 or Node.js 提供的
     this.globals.define('console', consoleObj);
 
     // 其他内置函数
