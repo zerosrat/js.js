@@ -1,5 +1,5 @@
 /**
- * 简单 JavaScript 引擎 - 主入口文件
+ * Simple JavaScript Engine - Main entry point
  */
 
 import { Lexer } from './lexer.js';
@@ -12,18 +12,18 @@ export class SimpleJSEngine {
     this.interpreter = new Interpreter();
   }
 
-  // 执行 JavaScript 代码
+  // Execute JavaScript source code
   run(code) {
     try {
-      // 1. 词法分析
+      // 1. Lexical analysis
       const lexer = new Lexer(code);
       const tokens = lexer.tokenize();
 
-      // 2. 语法分析
+      // 2. Syntax analysis
       const parser = new Parser(tokens);
       const ast = parser.parseProgram();
 
-      // 3. 解释执行
+      // 3. Interpret / evaluate
       const result = this.interpreter.interpret(ast);
 
       return {
@@ -42,7 +42,7 @@ export class SimpleJSEngine {
     }
   }
 
-  // 只进行词法分析
+  // Perform lexical analysis only
   tokenize(code) {
     try {
       const lexer = new Lexer(code);
@@ -58,7 +58,7 @@ export class SimpleJSEngine {
     }
   }
 
-  // 只进行语法分析
+  // Perform lexical + syntax analysis only
   parse(code) {
     try {
       const lexer = new Lexer(code);
@@ -79,7 +79,7 @@ export class SimpleJSEngine {
     }
   }
 
-  // 获取 AST 的字符串表示
+  // Get a human-readable string representation of the AST
   printAST(code) {
     const result = this.parse(code);
     if (result.success) {
@@ -89,7 +89,7 @@ export class SimpleJSEngine {
     }
   }
 
-  // 获取 AST 的 JSON 表示
+  // Get the AST as a JSON string
   getASTJSON(code) {
     const result = this.parse(code);
     if (result.success) {
@@ -99,12 +99,12 @@ export class SimpleJSEngine {
     }
   }
 
-  // 重置解释器状态
+  // Reset the interpreter state
   reset() {
     this.interpreter = new Interpreter();
   }
 
-  // 获取全局变量
+  // Get the map of global variables
   getGlobals() {
     const globals = {};
     for (const [key, value] of this.interpreter.globals.variables) {
@@ -113,16 +113,16 @@ export class SimpleJSEngine {
     return globals;
   }
 
-  // 设置全局变量
+  // Define a global variable
   setGlobal(name, value) {
     this.interpreter.globals.define(name, value);
   }
 }
 
-// 创建默认引擎实例
+// Default engine instance
 export const engine = new SimpleJSEngine();
 
-// 便捷函数
+// Convenience functions
 export function run(code) {
   return engine.run(code);
 }
@@ -143,7 +143,7 @@ export function getASTJSON(code) {
   return engine.getASTJSON(code);
 }
 
-// 导出所有组件
+// Re-export all components
 export { Lexer, Parser, Interpreter };
 export * from './ast.js';
 export * from './lexer.js';

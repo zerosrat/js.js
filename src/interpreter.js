@@ -1,20 +1,20 @@
 /**
- * 解释器 - 执行抽象语法树 (AST)
+ * Interpreter - Evaluates an Abstract Syntax Tree (AST)
  */
 
-// 环境类 - 用于存储变量和函数
+// Environment class - stores variables and functions
 export class Environment {
   constructor(parent = null) {
     this.parent = parent;
     this.variables = new Map();
   }
 
-  // 定义变量
+  // Define a variable
   define(name, value) {
     this.variables.set(name, value);
   }
 
-  // 获取变量值
+  // Look up a variable
   get(name) {
     if (this.variables.has(name)) {
       return this.variables.get(name);
@@ -27,7 +27,7 @@ export class Environment {
     throw new Error(`Undefined variable: ${name}`);
   }
 
-  // 设置变量值
+  // Update a variable
   set(name, value) {
     if (this.variables.has(name)) {
       this.variables.set(name, value);
@@ -42,24 +42,24 @@ export class Environment {
     throw new Error(`Undefined variable: ${name}`);
   }
 
-  // 检查变量是否存在
+  // Check whether a variable exists
   has(name) {
     return this.variables.has(name) || (this.parent && this.parent.has(name));
   }
 }
 
-// 函数对象
+// Function object
 export class JSFunction {
   constructor(declaration, closure) {
     this.declaration = declaration;
-    this.closure = closure; // 闭包环境
+    this.closure = closure; // closure environment
   }
 
   call(interpreter, args) {
-    // 创建新的函数执行环境
+    // Create a new execution environment for this call
     const environment = new Environment(this.closure);
 
-    // 绑定参数
+    // Bind parameters
     for (let i = 0; i < this.declaration.params.length; i++) {
       const param = this.declaration.params[i];
       const value = i < args.length ? args[i] : undefined;
@@ -83,7 +83,7 @@ export class JSFunction {
   }
 }
 
-// 返回异常 - 用于实现 return 语句
+// Return exception - used to implement the return statement
 export class ReturnException extends Error {
   constructor(value) {
     super();
@@ -91,31 +91,31 @@ export class ReturnException extends Error {
   }
 }
 
-// 解释器类
+// Interpreter class
 export class Interpreter {
   constructor() {
     this.globals = new Environment();
     this.environment = this.globals;
 
-    // 添加内置函数
+    // Register built-in functions
     this.defineBuiltins();
   }
 
-  // 定义内置函数
+  // Define built-in functions
   defineBuiltins() {
-    // console.log 函数
+    // console.log implementation
     const consoleObj = {
       log: (...args) => {
         console.log(...args.map(arg => this.stringify(arg)));
         return undefined;
       }
     };
-    // 注意：这里我们定义了 console 对象，
-    // 但是 JS 引擎（如 V8 or JSC）的全局对象是不包含 console 对象的，这里只是为了方便我们调试看输出
-    // 真实世界的 console 对象是由宿主环境如浏览器 or Node.js 提供的
+    // Note: we define a console object here for convenience,
+    // but real JS engines (e.g. V8, JSC) do not expose console in the global object -
+    // it is provided by the host environment (browser or Node.js).
     this.globals.define('console', consoleObj);
 
-    // 其他内置函数
+    // Other built-in functions
     this.globals.define('typeof', (value) => {
       if (value === null) return 'object';
       if (Array.isArray(value)) return 'object';
@@ -131,7 +131,7 @@ export class Interpreter {
     });
   }
 
-  // 将值转换为字符串表示
+  // Convert a value to its string representation
   stringify(value) {
     if (value === null) return 'null';
     if (value === undefined) return 'undefined';
@@ -154,7 +154,7 @@ export class Interpreter {
     return String(value);
   }
 
-  // 解释程序
+  // Interpret the program
   interpret(ast) {
     try {
       return this.evaluate(ast);
@@ -166,7 +166,7 @@ export class Interpreter {
     }
   }
 
-  // 评估 AST 节点
+  // Evaluate an AST node
   evaluate(node) {
     if (!node) return undefined;
 
@@ -236,7 +236,7 @@ export class Interpreter {
     }
   }
 
-  // 评估程序
+  // Evaluate a Program node
   evaluateProgram(node) {
     let result = undefined;
     for (const statement of node.body) {
@@ -245,7 +245,7 @@ export class Interpreter {
     return result;
   }
 
-  // 评估二元表达式
+  // Evaluate a BinaryExpression node
   evaluateBinaryExpression(node) {
     const left = this.evaluate(node.left);
     const right = this.evaluate(node.right);
@@ -278,7 +278,7 @@ export class Interpreter {
     }
   }
 
-  // 评估一元表达式
+  // Evaluate a UnaryExpression node
   evaluateUnaryExpression(node) {
     const argument = this.evaluate(node.argument);
 
@@ -294,7 +294,7 @@ export class Interpreter {
     }
   }
 
-  // 评估赋值表达式
+  // Evaluate an AssignmentExpression node
   evaluateAssignmentExpression(node) {
     const value = this.evaluate(node.right);
 
@@ -307,23 +307,23 @@ export class Interpreter {
     return value;
   }
 
-  // 评估函数调用
+  // Evaluate a CallExpression node
   evaluateCallExpression(node) {
     const callee = this.evaluate(node.callee);
     const args = node.arguments.map(arg => this.evaluate(arg));
 
     if (typeof callee === 'function') {
-      // 内置函数
+      // Native/built-in function
       return callee(...args);
     } else if (callee instanceof JSFunction) {
-      // 用户定义函数
+      // User-defined function
       return callee.call(this, args);
     } else {
       throw new Error(`${this.stringify(callee)} is not a function`);
     }
   }
 
-  // 评估成员表达式
+  // Evaluate a MemberExpression node
   evaluateMemberExpression(node) {
     const object = this.evaluate(node.object);
 
@@ -343,14 +343,14 @@ export class Interpreter {
     return object[property];
   }
 
-  // 评估数组表达式
+  // Evaluate an ArrayExpression node
   evaluateArrayExpression(node) {
     return node.elements.map(element =>
       element ? this.evaluate(element) : undefined
     );
   }
 
-  // 评估对象表达式
+  // Evaluate an ObjectExpression node
   evaluateObjectExpression(node) {
     const object = {};
 
@@ -371,7 +371,7 @@ export class Interpreter {
     return object;
   }
 
-  // 评估变量声明
+  // Evaluate a VariableDeclaration node
   evaluateVariableDeclaration(node) {
     for (const declarator of node.declarations) {
       const value = declarator.init ? this.evaluate(declarator.init) : undefined;
@@ -380,24 +380,24 @@ export class Interpreter {
     return undefined;
   }
 
-  // 评估函数声明
+  // Evaluate a FunctionDeclaration node
   evaluateFunctionDeclaration(node) {
     const func = new JSFunction(node, this.environment);
     this.environment.define(node.id.name, func);
     return undefined;
   }
 
-  // 评估函数表达式
+  // Evaluate a FunctionExpression node
   evaluateFunctionExpression(node) {
     return new JSFunction(node, this.environment);
   }
 
-  // 评估块语句
+  // Evaluate a BlockStatement node
   evaluateBlockStatement(node) {
     return this.executeBlock(node.body, new Environment(this.environment));
   }
 
-  // 执行代码块
+  // Execute a block of statements in a given environment
   executeBlock(statements, environment) {
     const previous = this.environment;
 
@@ -415,13 +415,13 @@ export class Interpreter {
     }
   }
 
-  // 评估 return 语句
+  // Evaluate a ReturnStatement node
   evaluateReturnStatement(node) {
     const value = node.argument ? this.evaluate(node.argument) : undefined;
     throw new ReturnException(value);
   }
 
-  // 评估 if 语句
+  // Evaluate an IfStatement node
   evaluateIfStatement(node) {
     const condition = this.evaluate(node.test);
 
@@ -434,7 +434,7 @@ export class Interpreter {
     return undefined;
   }
 
-  // 评估 while 语句
+  // Evaluate a WhileStatement node
   evaluateWhileStatement(node) {
     let result = undefined;
 
@@ -445,33 +445,33 @@ export class Interpreter {
     return result;
   }
 
-  // 评估 for 语句
+  // Evaluate a ForStatement node
   evaluateForStatement(node) {
-    // 创建新的作用域
+    // Create a new scope
     const environment = new Environment(this.environment);
     const previous = this.environment;
 
     try {
       this.environment = environment;
 
-      // 初始化
+      // Initializer
       if (node.init) {
         this.evaluate(node.init);
       }
 
       let result = undefined;
 
-      // 循环
+      // Loop
       while (true) {
-        // 检查条件
+        // Check condition
         if (node.test && !this.isTruthy(this.evaluate(node.test))) {
           break;
         }
 
-        // 执行循环体
+        // Execute loop body
         result = this.evaluate(node.body);
 
-        // 更新
+        // Update
         if (node.update) {
           this.evaluate(node.update);
         }
@@ -483,7 +483,7 @@ export class Interpreter {
     }
   }
 
-  // 判断值是否为真
+  // Check if a value is truthy
   isTruthy(value) {
     if (value === null || value === undefined) return false;
     if (typeof value === 'boolean') return value;

@@ -1,5 +1,5 @@
 /**
- * 语法分析器 - 将 token 流转换为抽象语法树 (AST)
+ * Parser - Converts a token stream into an Abstract Syntax Tree (AST)
  */
 
 import { TokenType } from './lexer.js';
@@ -11,12 +11,12 @@ export class Parser {
     this.current = 0;
   }
 
-  // 获取当前 token
+  // Get the current token
   getCurrentToken() {
     return this.tokens[this.current];
   }
 
-  // 查看下一个 token 但不移动位置
+  // Peek at a token ahead without advancing
   peekToken(offset = 1) {
     const index = this.current + offset;
     if (index >= this.tokens.length) {
@@ -25,7 +25,7 @@ export class Parser {
     return this.tokens[index];
   }
 
-  // 移动到下一个 token
+  // Advance to the next token
   advance() {
     if (this.current < this.tokens.length - 1) {
       this.current++;
@@ -33,13 +33,13 @@ export class Parser {
     return this.getCurrentToken();
   }
 
-  // 检查当前 token 是否匹配指定类型
+  // Check whether the current token matches any of the given types
   match(...types) {
     const currentToken = this.getCurrentToken();
     return types.includes(currentToken.type);
   }
 
-  // 消费指定类型的 token，如果不匹配则抛出错误
+  // Consume a token of the expected type, or throw if it doesn't match
   consume(type, message) {
     const token = this.getCurrentToken();
     if (token.type === type) {
@@ -49,14 +49,14 @@ export class Parser {
     throw new Error(`${message}. Got ${token.type} at ${token.line}:${token.column}`);
   }
 
-  // 跳过换行符
+  // Skip over any newline tokens
   skipNewlines() {
     while (this.match(TokenType.NEWLINE)) {
       this.advance();
     }
   }
 
-  // 解析程序 (入口点)
+  // Parse a full program (entry point)
   parseProgram() {
     const body = [];
 
@@ -79,7 +79,7 @@ export class Parser {
     return new AST.Program(body);
   }
 
-  // 解析语句
+  // Parse a single statement
   parseStatement() {
     this.skipNewlines();
 
@@ -118,11 +118,11 @@ export class Parser {
     }
   }
 
-  // 解析变量声明
+  // Parse a variable declaration
   parseVariableDeclaration() {
     const kindToken = this.getCurrentToken();
     const kind = kindToken.value;
-    this.advance(); // 消费 var/let/const
+    this.advance(); // consume var/let/const
 
     const declarations = [];
 
@@ -131,14 +131,14 @@ export class Parser {
       let init = null;
 
       if (this.match(TokenType.ASSIGN)) {
-        this.advance(); // 消费 =
+        this.advance(); // consume =
         init = this.parseExpression();
       }
 
       declarations.push(new AST.VariableDeclarator(id, init));
 
       if (this.match(TokenType.COMMA)) {
-        this.advance(); // 消费 ,
+        this.advance(); // consume ,
       } else {
         break;
       }
@@ -149,7 +149,7 @@ export class Parser {
     return new AST.VariableDeclaration(declarations, kind);
   }
 
-  // 解析函数声明
+  // Parse a function declaration
   parseFunctionDeclaration() {
     this.consume(TokenType.FUNCTION, 'Expected function keyword');
 
@@ -176,7 +176,7 @@ export class Parser {
     return new AST.FunctionDeclaration(id, params, body);
   }
 
-  // 解析 if 语句
+  // Parse an if statement
   parseIfStatement() {
     this.consume(TokenType.IF, 'Expected if keyword');
     this.consume(TokenType.LEFT_PAREN, 'Expected ( after if');
@@ -196,7 +196,7 @@ export class Parser {
     return new AST.IfStatement(test, consequent, alternate);
   }
 
-  // 解析 while 语句
+  // Parse a while statement
   parseWhileStatement() {
     this.consume(TokenType.WHILE, 'Expected while keyword');
     this.consume(TokenType.LEFT_PAREN, 'Expected ( after while');
@@ -210,7 +210,7 @@ export class Parser {
     return new AST.WhileStatement(test, body);
   }
 
-  // 解析 for 语句 (简化版)
+  // Parse a for statement (simplified)
   parseForStatement() {
     this.consume(TokenType.FOR, 'Expected for keyword');
     this.consume(TokenType.LEFT_PAREN, 'Expected ( after for');
@@ -225,7 +225,7 @@ export class Parser {
         this.consume(TokenType.SEMICOLON, 'Expected ; after for init');
       }
     } else {
-      this.advance(); // 消费 ;
+      this.advance(); // consume ;
     }
 
     // 条件
@@ -248,7 +248,7 @@ export class Parser {
     return new AST.ForStatement(init, test, update, body);
   }
 
-  // 解析 return 语句
+  // Parse a return statement
   parseReturnStatement() {
     this.consume(TokenType.RETURN, 'Expected return keyword');
 
@@ -262,7 +262,7 @@ export class Parser {
     return new AST.ReturnStatement(argument);
   }
 
-  // 解析块语句
+  // Parse a block statement
   parseBlockStatement() {
     this.consume(TokenType.LEFT_BRACE, 'Expected {');
 
@@ -288,7 +288,7 @@ export class Parser {
     return new AST.BlockStatement(body);
   }
 
-  // 解析表达式语句
+  // Parse an expression statement
   parseExpressionStatement() {
     const expression = this.parseExpression();
     this.consumeStatementEnd();
@@ -300,7 +300,7 @@ export class Parser {
     return this.parseAssignmentExpression();
   }
 
-  // 解析赋值表达式
+  // Parse an assignment expression
   parseAssignmentExpression() {
     const left = this.parseLogicalOrExpression();
 
@@ -314,12 +314,12 @@ export class Parser {
     return left;
   }
 
-  // 解析逻辑或表达式 (简化版，只支持比较运算)
+  // Parse a logical-OR expression (simplified: only comparison operators supported)
   parseLogicalOrExpression() {
     return this.parseEqualityExpression();
   }
 
-  // 解析相等性表达式
+  // Parse an equality expression
   parseEqualityExpression() {
     let left = this.parseRelationalExpression();
 
@@ -333,7 +333,7 @@ export class Parser {
     return left;
   }
 
-  // 解析关系表达式
+  // Parse a relational expression
   parseRelationalExpression() {
     let left = this.parseAdditiveExpression();
 
@@ -347,7 +347,7 @@ export class Parser {
     return left;
   }
 
-  // 解析加法表达式
+  // Parse an additive expression
   parseAdditiveExpression() {
     let left = this.parseMultiplicativeExpression();
 
@@ -361,7 +361,7 @@ export class Parser {
     return left;
   }
 
-  // 解析乘法表达式
+  // Parse a multiplicative expression
   parseMultiplicativeExpression() {
     let left = this.parseUnaryExpression();
 
@@ -375,7 +375,7 @@ export class Parser {
     return left;
   }
 
-  // 解析一元表达式
+  // Parse a unary expression
   parseUnaryExpression() {
     if (this.match(TokenType.MINUS, TokenType.PLUS)) {
       const operator = this.getCurrentToken().value;
@@ -387,13 +387,13 @@ export class Parser {
     return this.parsePostfixExpression();
   }
 
-  // 解析后缀表达式 (函数调用、成员访问等)
+  // Parse a postfix expression (function calls, member access, etc.)
   parsePostfixExpression() {
     let left = this.parsePrimaryExpression();
 
     while (true) {
       if (this.match(TokenType.LEFT_PAREN)) {
-        // 函数调用
+        // Function call
         this.advance();
         const args = [];
 
@@ -412,13 +412,13 @@ export class Parser {
         left = new AST.CallExpression(left, args);
 
       } else if (this.match(TokenType.DOT)) {
-        // 成员访问 obj.prop
+        // Member access: obj.prop
         this.advance();
         const property = this.parseIdentifier();
         left = new AST.MemberExpression(left, property, false);
 
       } else if (this.match(TokenType.LEFT_BRACKET)) {
-        // 计算成员访问 obj[prop]
+        // Computed member access: obj[prop]
         this.advance();
         const property = this.parseExpression();
         this.consume(TokenType.RIGHT_BRACKET, 'Expected ] after computed member');
@@ -432,7 +432,7 @@ export class Parser {
     return left;
   }
 
-  // 解析基本表达式
+  // Parse a primary expression
   parsePrimaryExpression() {
     const token = this.getCurrentToken();
 
@@ -486,7 +486,7 @@ export class Parser {
     return new AST.Identifier(token.value);
   }
 
-  // 解析数组表达式
+  // Parse an array expression
   parseArrayExpression() {
     this.consume(TokenType.LEFT_BRACKET, 'Expected [');
 
@@ -495,7 +495,7 @@ export class Parser {
     if (!this.match(TokenType.RIGHT_BRACKET)) {
       do {
         if (this.match(TokenType.COMMA)) {
-          // 空元素
+          // Sparse / empty element
           elements.push(null);
         } else {
           elements.push(this.parseExpression());
@@ -514,7 +514,7 @@ export class Parser {
     return new AST.ArrayExpression(elements);
   }
 
-  // 解析对象表达式
+  // Parse an object expression
   parseObjectExpression() {
     this.consume(TokenType.LEFT_BRACE, 'Expected {');
 
@@ -526,7 +526,7 @@ export class Parser {
       do {
         this.skipNewlines();
 
-        // 属性名
+        // Property key
         let key;
         if (this.match(TokenType.IDENTIFIER)) {
           key = this.parseIdentifier();
@@ -560,11 +560,11 @@ export class Parser {
     return new AST.ObjectExpression(properties);
   }
 
-  // 解析函数表达式
+  // Parse a function expression
   parseFunctionExpression() {
     this.consume(TokenType.FUNCTION, 'Expected function keyword');
 
-    // 函数名是可选的
+    // Function name is optional
     let id = null;
     if (this.match(TokenType.IDENTIFIER)) {
       id = this.parseIdentifier();
@@ -591,18 +591,18 @@ export class Parser {
     return new AST.FunctionExpression(id, params, body);
   }
 
-  // 消费语句结束符 (分号或换行)
+  // Consume a statement terminator (semicolon or newline)
   consumeStatementEnd() {
     if (this.match(TokenType.SEMICOLON)) {
       this.advance();
     } else if (this.match(TokenType.NEWLINE, TokenType.EOF)) {
-      // 自动分号插入
+      // Automatic semicolon insertion
       return;
     } else {
-      // 在某些情况下可以省略分号
+      // Semicolon may be omitted in some cases
       const token = this.getCurrentToken();
       if (token.line > this.tokens[this.current - 1]?.line) {
-        return; // 换行了，可以省略分号
+        return; // New line reached - semicolon can be omitted
       }
     }
   }

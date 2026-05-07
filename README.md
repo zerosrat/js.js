@@ -1,62 +1,64 @@
-# 简单 JavaScript 引擎
+**English | [简体中文](./README.zh-CN.md)**
 
-一个用 JavaScript 编写的简单 JavaScript 引擎，用于学习编译原理和解释器设计。
+# Simple JavaScript Engine
 
-## 🚀 特性
+A simple JavaScript engine written in JavaScript, built for learning compiler principles and interpreter design.
 
-- **词法分析器 (Lexer)**: 将源代码转换为 token 流
-- **语法分析器 (Parser)**: 将 token 流转换为抽象语法树 (AST)
-- **解释器 (Interpreter)**: 执行 AST 并返回结果
-- **支持的语言特性**:
-  - 变量声明 (`let`, `const`, `var`)
-  - 基本数据类型 (数字、字符串、布尔值、null、undefined)
-  - 算术运算 (`+`, `-`, `*`, `/`, `%`)
-  - 比较运算 (`==`, `!=`, `<`, `>`, `<=`, `>=`)
-  - 函数声明和调用
-  - 条件语句 (`if`/`else`)
-  - 循环语句 (`for`, `while`)
-  - 数组和对象字面量
-  - 成员访问 (`obj.prop`, `obj[prop]`)
-  - 作用域和闭包
+## 🚀 Features
 
-## 📁 项目结构
+- **Lexer**: Converts source code into a token stream
+- **Parser**: Converts a token stream into an Abstract Syntax Tree (AST)
+- **Interpreter**: Evaluates the AST and returns a result
+- **Supported language features**:
+  - Variable declarations (`let`, `const`, `var`)
+  - Primitive data types (number, string, boolean, null, undefined)
+  - Arithmetic operators (`+`, `-`, `*`, `/`, `%`)
+  - Comparison operators (`==`, `!=`, `<`, `>`, `<=`, `>=`)
+  - Function declarations and calls
+  - Conditional statements (`if`/`else`)
+  - Loop statements (`for`, `while`)
+  - Array and object literals
+  - Member access (`obj.prop`, `obj[prop]`)
+  - Scope and closures
+
+## 📁 Project Structure
 
 ```
 ├── src/
-│   ├── lexer.js      # 词法分析器
-│   ├── parser.js     # 语法分析器
-│   ├── ast.js        # AST 节点定义
-│   ├── interpreter.js # 解释器
-│   └── index.js      # 主引擎文件
+│   ├── lexer.js      # Lexer
+│   ├── parser.js     # Parser
+│   ├── ast.js        # AST node definitions
+│   ├── interpreter.js # Interpreter
+│   └── index.js      # Main engine file
 ├── test/
-│   └── test-lexer-parser.js # 测试文件
+│   └── test-lexer-parser.js # Tests
 ├── demo/
-│   └── demo.js       # 演示文件
+│   └── demo.js       # Demo script
 └── package.json
 ```
 
-## 🎯 快速开始
+## 🎯 Quick Start
 
-### 运行演示
+### Run the demo
 
 ```bash
 npm run demo
 ```
 
-### 运行测试
+### Run the tests
 
 ```bash
 npm test
 ```
 
-## 💡 使用示例
+## 💡 Usage Example
 
 ```javascript
 import { SimpleJSEngine } from './src/index.js';
 
 const engine = new SimpleJSEngine();
 
-// 执行 JavaScript 代码
+// Execute JavaScript code
 const result = engine.run(`
   function fibonacci(n) {
     if (n <= 1) return n;
@@ -69,17 +71,17 @@ const result = engine.run(`
 console.log(result.result); // 55
 ```
 
-### API 说明
+### API Reference
 
-- `engine.run(code)` - 执行 JavaScript 代码
-- `engine.tokenize(code)` - 只进行词法分析
-- `engine.parse(code)` - 进行词法和语法分析
-- `engine.printAST(code)` - 打印 AST 结构
-- `engine.getASTJSON(code)` - 获取 AST 的 JSON 表示
+- `engine.run(code)` — Execute JavaScript source code
+- `engine.tokenize(code)` — Perform lexical analysis only
+- `engine.parse(code)` — Perform lexical + syntax analysis
+- `engine.printAST(code)` — Print the AST structure
+- `engine.getASTJSON(code)` — Get the AST as a JSON string
 
-## 🧪 支持的语法示例
+## 🧪 Syntax Examples
 
-### 变量和基本运算
+### Variables and arithmetic
 
 ```javascript
 let x = 10;
@@ -87,7 +89,7 @@ let y = 20;
 let result = x + y * 2; // 50
 ```
 
-### 函数
+### Functions
 
 ```javascript
 function add(a, b) {
@@ -97,41 +99,41 @@ function add(a, b) {
 let sum = add(5, 3); // 8
 ```
 
-### 条件语句
+### Conditionals
 
 ```javascript
 let score = 85;
 if (score >= 80) {
-  console.log("优秀");
+  console.log("Excellent");
 } else {
-  console.log("需要努力");
+  console.log("Keep going");
 }
 ```
 
-### 循环
+### Loops
 
 ```javascript
 let sum = 0;
-for (let i = 1; i <= 10; i = i + 1) {
+for (let i = 1; i <= 10; i = i + 1) { // ++ not supported yet
   sum = sum + i;
 }
 console.log(sum); // 55
 ```
 
-### 数组和对象
+### Arrays and objects
 
 ```javascript
 let arr = [1, 2, 3, 4, 5];
 let obj = {
-  name: "张三",
+  name: "Alice",
   age: 25
 };
 
 console.log(arr[0]);     // 1
-console.log(obj.name);   // "张三"
+console.log(obj.name);   // "Alice"
 ```
 
-### 闭包
+### Closures
 
 ```javascript
 function createCounter() {
@@ -147,70 +149,68 @@ console.log(counter()); // 1
 console.log(counter()); // 2
 ```
 
-## 🏗️ 架构设计
+## 🏗️ Architecture
 
-### 1. 词法分析 (Lexing)
-将源代码字符串转换为 token 流：
+### 1. Lexing
+Converts source code into a token stream:
 ```
 "let x = 42;" → [LET, IDENTIFIER(x), ASSIGN, NUMBER(42), SEMICOLON]
 ```
 
-### 2. 语法分析 (Parsing)
-将 token 流转换为抽象语法树：
+### 2. Parsing
+Converts the token stream into an Abstract Syntax Tree:
 ```
 [LET, IDENTIFIER(x), ASSIGN, NUMBER(42)] → VariableDeclaration AST Node
 ```
 
-### 3. 解释执行 (Interpreting)
-遍历 AST 并执行相应的操作：
+### 3. Interpreting
+Walks the AST and executes each node:
 ```
-VariableDeclaration → 在环境中定义变量 x = 42
+VariableDeclaration → define variable x = 42 in the current environment
 ```
 
-## 🎓 学习价值
+## 🎓 Learning Value
 
-这个项目帮助你理解：
+1. **Compiler fundamentals**
+   - How lexical analysis works
+   - Syntax analysis and AST construction
+   - Recursive-descent parsers
 
-1. **编译原理基础**
-   - 词法分析的工作原理
-   - 语法分析和 AST 构建
-   - 递归下降解析器
+2. **Interpreter design**
+   - Tree-walking interpreters
+   - Environment and scope management
+   - Function calls and closure implementation
 
-2. **解释器设计**
-   - 树遍历解释器
-   - 环境和作用域管理
-   - 函数调用和闭包实现
+3. **JavaScript language internals**
+   - Hoisting and scope
+   - Functions as first-class citizens
+   - Dynamic type system
 
-3. **JavaScript 语言特性**
-   - 变量提升和作用域
-   - 函数是一等公民
-   - 动态类型系统
+## 🔧 Extension Ideas
 
-## 🔧 扩展建议
+1. **Add more language features**
+   - `try`/`catch` exception handling
+   - Arrow functions `() => {}`
+   - Template literals `` `Hello ${name}` ``
+   - Destructuring assignment
 
-1. **添加更多语言特性**
-   - `try`/`catch` 异常处理
-   - 箭头函数 `() => {}`
-   - 模板字符串 `` `Hello ${name}` ``
-   - 解构赋值
+2. **Performance improvements**
+   - Bytecode compilation
+   - Simple JIT compilation
+   - Garbage collection optimisations
 
-2. **性能优化**
-   - 字节码编译
-   - 简单的 JIT 编译
-   - 垃圾回收优化
+3. **Tooling**
+   - Debugger support
+   - Source maps
+   - Profiler
 
-3. **开发工具**
-   - 调试器支持
-   - 源码映射
-   - 性能分析器
+4. **Standard library**
+   - More built-in objects (Array, Object, Math)
+   - Async support (Promise, async/await)
+   - Module system
 
-4. **标准库**
-   - 更多内置对象 (Array, Object, Math)
-   - 异步支持 (Promise, async/await)
-   - 模块系统
+## 📚 References
 
-## 📚 参考资料
-
-- [Crafting Interpreters](https://craftinginterpreters.com/) - 优秀的解释器设计教程
-- [ECMA-262](https://tc39.es/ecma262/) - JavaScript 语言规范
-- [Babel Parser](https://github.com/babel/babel/tree/main/packages/babel-parser) - 生产级 JavaScript 解析器
+- [Crafting Interpreters](https://craftinginterpreters.com/) — an excellent guide to interpreter design
+- [ECMA-262](https://tc39.es/ecma262/) — the JavaScript language specification
+- [Babel Parser](https://github.com/babel/babel/tree/main/packages/babel-parser) — a production-grade JavaScript parser

@@ -1,89 +1,89 @@
 /**
- * 词法分析器和语法分析器测试
+ * Lexer and Parser tests
  */
 
 import { Lexer, TokenType } from '../src/lexer.js';
 import { Parser } from '../src/parser.js';
 import { ASTUtils } from '../src/ast.js';
 
-// 测试词法分析器
+// Test the lexer
 function testLexer() {
   console.log('🧪 测试词法分析器...\n');
 
   const testCases = [
     {
-      name: '基本表达式',
+      name: 'Basic expression',
       code: 'let x = 42 + 3.14;',
       expectedTokens: ['LET', 'IDENTIFIER', 'ASSIGN', 'NUMBER', 'PLUS', 'NUMBER', 'SEMICOLON']
     },
     {
-      name: '字符串和注释',
+      name: 'String and comments',
       code: `
-        let name = "Hello World"; // 这是注释
-        /* 多行注释 */
+        let name = "Hello World"; // this is a comment
+        /* multi-line comment */
         let age = 25;
       `,
       expectedTokens: ['LET', 'IDENTIFIER', 'ASSIGN', 'STRING', 'SEMICOLON', 'LET', 'IDENTIFIER', 'ASSIGN', 'NUMBER', 'SEMICOLON']
     },
     {
-      name: '函数定义',
+      name: 'Function definition',
       code: 'function add(a, b) { return a + b; }',
       expectedTokens: ['FUNCTION', 'IDENTIFIER', 'LEFT_PAREN', 'IDENTIFIER', 'COMMA', 'IDENTIFIER', 'RIGHT_PAREN', 'LEFT_BRACE', 'RETURN', 'IDENTIFIER', 'PLUS', 'IDENTIFIER', 'SEMICOLON', 'RIGHT_BRACE']
     }
   ];
 
   testCases.forEach(testCase => {
-    console.log(`📝 测试: ${testCase.name}`);
-    console.log(`代码: ${testCase.code.trim()}`);
+    console.log(`📝 Test: ${testCase.name}`);
+    console.log(`Code: ${testCase.code.trim()}`);
 
     try {
       const lexer = new Lexer(testCase.code);
       const tokens = lexer.tokenize();
 
-      // 过滤掉换行符和EOF
+      // Filter out newline and EOF tokens
       const filteredTokens = tokens.filter(token =>
         token.type !== TokenType.NEWLINE && token.type !== TokenType.EOF
       );
 
-      console.log('🔍 生成的 tokens:');
+      console.log('🔍 Generated tokens:');
       filteredTokens.forEach(token => {
         console.log(`  ${token.toString()}`);
       });
 
-      // 验证 token 类型
+      // Verify token types
       const actualTypes = filteredTokens.map(token => token.type);
       const matches = actualTypes.length === testCase.expectedTokens.length &&
                      actualTypes.every((type, index) => type === testCase.expectedTokens[index]);
 
-      console.log(`✅ 结果: ${matches ? '通过' : '失败'}`);
+      console.log(`✅ Result: ${matches ? 'PASS' : 'FAIL'}`);
       if (!matches) {
-        console.log(`期望: ${testCase.expectedTokens.join(', ')}`);
-        console.log(`实际: ${actualTypes.join(', ')}`);
+        console.log(`Expected: ${testCase.expectedTokens.join(', ')}`);
+        console.log(`Actual:   ${actualTypes.join(', ')}`);
       }
 
     } catch (error) {
-      console.log(`❌ 错误: ${error.message}`);
+      console.log(`❌ Error: ${error.message}`);
     }
 
     console.log('');
   });
 }
 
-// 测试语法分析器
+// Test the parser
 function testParser() {
   console.log('🧪 测试语法分析器...\n');
 
   const testCases = [
     {
-      name: '变量声明',
+      name: 'Variable declaration',
       code: 'let x = 42;'
     },
     {
-      name: '算术表达式',
+      name: 'Arithmetic expression',
       code: 'let result = (10 + 5) * 2 - 3;'
     },
     {
-      name: '函数声明',
+      name: 'Function declaration',
       code: `
         function greet(name) {
           return "Hello, " + name;
@@ -91,7 +91,7 @@ function testParser() {
       `
     },
     {
-      name: 'if 语句',
+      name: 'if statement',
       code: `
         if (x > 0) {
           console.log("positive");
@@ -101,14 +101,14 @@ function testParser() {
       `
     },
     {
-      name: '函数调用',
+      name: 'Function call',
       code: 'let result = add(1, 2);'
     }
   ];
 
   testCases.forEach(testCase => {
-    console.log(`📝 测试: ${testCase.name}`);
-    console.log(`代码: ${testCase.code.trim()}`);
+    console.log(`📝 Test: ${testCase.name}`);
+    console.log(`Code: ${testCase.code.trim()}`);
 
     try {
       const lexer = new Lexer(testCase.code);
@@ -117,20 +117,20 @@ function testParser() {
       const parser = new Parser(tokens);
       const ast = parser.parseProgram();
 
-      console.log('🌳 生成的 AST:');
+      console.log('🌳 Generated AST:');
       console.log(ASTUtils.print(ast));
 
-      console.log('✅ 解析成功');
+      console.log('✅ Parse succeeded');
 
     } catch (error) {
-      console.log(`❌ 错误: ${error.message}`);
+      console.log(`❌ Error: ${error.message}`);
     }
 
     console.log('');
   });
 }
 
-// 运行测试
+// Run all tests
 function runTests() {
   console.log('🚀 开始测试简单 JavaScript 引擎\n');
   console.log('='.repeat(50));
@@ -142,10 +142,10 @@ function runTests() {
   testParser();
 
   console.log('='.repeat(50));
-  console.log('🎉 测试完成！');
+  console.log('🎉 All tests complete!');
 }
 
-// 如果直接运行此文件，则执行测试
+// Run tests when this file is executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
   runTests();
 }

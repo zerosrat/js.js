@@ -1,38 +1,38 @@
 /**
- * 简单 JavaScript 引擎演示
+ * Simple JavaScript Engine Demo
  */
 
 import { SimpleJSEngine } from '../src/index.js';
 
-// 创建引擎实例
+// Create engine instance
 const engine = new SimpleJSEngine();
 
-console.log('🚀 简单 JavaScript 引擎演示\n');
+console.log('🚀 Simple JavaScript Engine Demo\n');
 console.log('='.repeat(60));
 
-// 演示用例
+// Demo cases
 const demos = [
   {
-    title: '基本算术运算',
+    title: 'Basic arithmetic',
     code: `
       let a = 10;
       let b = 5;
       let result = a + b * 2;
-      console.log("结果:", result);
+      console.log("result:", result);
       result;
     `
   },
   {
-    title: '字符串操作',
+    title: 'String operations',
     code: `
-      let name = "世界";
-      let greeting = "你好, " + name + "!";
+      let name = "World";
+      let greeting = "Hello, " + name + "!";
       console.log(greeting);
       greeting;
     `
   },
   {
-    title: '函数定义和调用',
+    title: 'Function declaration and invocation',
     code: `
       function add(x, y) {
         return x + y;
@@ -46,13 +46,13 @@ const demos = [
       let product = multiply(sum, 2);
 
       console.log("3 + 4 =", sum);
-      console.log("结果 * 2 =", product);
+      console.log("result * 2 =", product);
 
       product;
     `
   },
   {
-    title: '条件语句',
+    title: 'Conditional statement',
     code: `
       let score = 85;
       let grade;
@@ -67,12 +67,12 @@ const demos = [
         grade = "D";
       }
 
-      console.log("分数:", score, "等级:", grade);
+      console.log("score:", score, "grade:", grade);
       grade;
     `
   },
   {
-    title: '循环语句',
+    title: 'Loop statement',
     code: `
       let sum = 0;
 
@@ -81,43 +81,43 @@ const demos = [
         console.log("i =", i, "sum =", sum);
       }
 
-      console.log("最终结果:", sum);
+      console.log("final result:", sum);
       sum;
     `
   },
   {
-    title: '数组操作',
+    title: 'Array operations',
     code: `
       let numbers = [1, 2, 3, 4, 5];
-      console.log("数组:", numbers);
+      console.log("array:", numbers);
 
       let first = numbers[0];
       let last = numbers[4];
 
-      console.log("第一个元素:", first);
-      console.log("最后一个元素:", last);
+      console.log("first element:", first);
+      console.log("last element:", last);
 
       numbers;
     `
   },
   {
-    title: '对象操作',
+    title: 'Object operations',
     code: `
       let person = {
-        name: "张三",
+        name: "Alice",
         age: 25,
-        city: "北京"
+        city: "Beijing"
       };
 
-      console.log("姓名:", person.name);
-      console.log("年龄:", person.age);
-      console.log("城市:", person.city);
+      console.log("name:", person.name);
+      console.log("age:", person.age);
+      console.log("city:", person.city);
 
       person;
     `
   },
   {
-    title: '闭包和作用域',
+    title: 'Closures and scope',
     code: `
       function createCounter() {
         let count = 0;
@@ -132,15 +132,15 @@ const demos = [
 
       let counter = createCounter();
 
-      console.log("第1次调用:", counter());
-      console.log("第2次调用:", counter());
-      console.log("第3次调用:", counter());
+      console.log("call #1:", counter());
+      console.log("call #2:", counter());
+      console.log("call #3:", counter());
 
       counter();
     `
   },
   {
-    title: '递归函数',
+    title: 'Recursive function',
     code: `
       function factorial(n) {
         if (n <= 1) {
@@ -158,44 +158,44 @@ const demos = [
   }
 ];
 
-// 运行演示
+// Run a single demo
 function runDemo(demo, index) {
   console.log(`\n📝 演示 ${index + 1}: ${demo.title}`);
   console.log('-'.repeat(40));
-  console.log('代码:');
+  console.log('Code:');
   console.log(demo.code.trim());
   console.log('\n执行结果:');
 
   const result = engine.run(demo.code);
 
   if (result.success) {
-    console.log(`✅ 返回值: ${engine.interpreter.stringify(result.result)}`);
+    console.log(`✅ Result: ${engine.interpreter.stringify(result.result)}`);
   } else {
-    console.log(`❌ 错误: ${result.error}`);
+    console.log(`❌ Error: ${result.error}`);
   }
 
   console.log('-'.repeat(40));
 }
 
-// 运行所有演示
+// Run all demos
 demos.forEach((demo, index) => {
   runDemo(demo, index);
 });
 
 console.log('\n🎉 演示完成！');
 
-// 额外功能演示
+// Additional feature demos
 console.log('\n' + '='.repeat(60));
-console.log('🔧 额外功能演示');
+console.log('🔧 Additional feature demos');
 
-// AST 可视化
+// AST visualization
 const simpleCode = 'let x = 2 + 3 * 4;';
 console.log('\n📊 AST 可视化:');
-console.log('代码:', simpleCode);
+console.log('Code:', simpleCode);
 console.log('\nAST 结构:');
 console.log(engine.printAST(simpleCode));
 
-// Token 分析
+// Token analysis
 console.log('\n🔍 Token 分析:');
 const tokenResult = engine.tokenize(simpleCode);
 if (tokenResult.success) {
@@ -207,10 +207,10 @@ if (tokenResult.success) {
 }
 
 console.log('\n' + '='.repeat(60));
-console.log('✨ 学习建议:');
-console.log('1. 尝试修改演示代码，观察结果变化');
-console.log('2. 添加新的语言特性（如 while 循环、数组方法等）');
-console.log('3. 优化错误处理和调试信息');
-console.log('4. 实现更多内置函数和对象');
-console.log('5. 添加类型检查和静态分析');
+console.log('✨ Learning tips:');
+console.log('1. Modify the demo code and observe the results');
+console.log('2. Add new language features (e.g. while loops, array methods)');
+console.log('3. Improve error handling and debug output');
+console.log('4. Implement more built-in functions and objects');
+console.log('5. Add type checking and static analysis');
 console.log('\n🎓 恭喜你完成了一个简单的 JavaScript 引擎！');

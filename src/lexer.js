@@ -1,17 +1,17 @@
 /**
- * 词法分析器 - 将源代码转换为 token 流
+ * Lexer - Converts source code into a token stream
  */
 
-// Token 类型定义
+// Token type definitions
 export const TokenType = {
-  // 字面量
+  // Literals
   NUMBER: 'NUMBER',
   STRING: 'STRING',
   BOOLEAN: 'BOOLEAN',
   NULL: 'NULL',
   UNDEFINED: 'UNDEFINED',
 
-  // 标识符和关键字
+  // Identifiers and keywords
   IDENTIFIER: 'IDENTIFIER',
   VAR: 'VAR',
   LET: 'LET',
@@ -23,7 +23,7 @@ export const TokenType = {
   FOR: 'FOR',
   WHILE: 'WHILE',
 
-  // 运算符
+  // Operators
   PLUS: 'PLUS',           // +
   MINUS: 'MINUS',         // -
   MULTIPLY: 'MULTIPLY',   // *
@@ -37,13 +37,13 @@ export const TokenType = {
   LESS_THAN_EQUAL: 'LESS_THAN_EQUAL', // <=
   GREATER_THAN_EQUAL: 'GREATER_THAN_EQUAL', // >=
 
-  // 分隔符
+  // Delimiters
   SEMICOLON: 'SEMICOLON', // ;
   COMMA: 'COMMA',         // ,
   DOT: 'DOT',             // .
   COLON: 'COLON',         // :
 
-  // 括号
+  // Brackets
   LEFT_PAREN: 'LEFT_PAREN',     // (
   RIGHT_PAREN: 'RIGHT_PAREN',   // )
   LEFT_BRACE: 'LEFT_BRACE',     // {
@@ -51,12 +51,12 @@ export const TokenType = {
   LEFT_BRACKET: 'LEFT_BRACKET', // [
   RIGHT_BRACKET: 'RIGHT_BRACKET', // ]
 
-  // 特殊
+  // Special
   EOF: 'EOF',
   NEWLINE: 'NEWLINE'
 };
 
-// Token 类
+// Token class
 export class Token {
   constructor(type, value, line = 1, column = 1) {
     this.type = type;
@@ -70,7 +70,7 @@ export class Token {
   }
 }
 
-// 词法分析器类
+// Lexer class
 export class Lexer {
   constructor(input) {
     this.input = input;
@@ -79,7 +79,7 @@ export class Lexer {
     this.column = 1;
     this.current_char = this.input[this.position];
 
-    // 关键字映射
+    // Keyword map
     this.keywords = {
       'var': TokenType.VAR,
       'let': TokenType.LET,
@@ -97,7 +97,7 @@ export class Lexer {
     };
   }
 
-  // 移动到下一个字符
+  // Advance to the next character
   advance() {
     if (this.current_char === '\n') {
       this.line++;
@@ -114,22 +114,22 @@ export class Lexer {
     }
   }
 
-  // 跳过空白字符
+  // Skip whitespace characters
   skipWhitespace() {
     while (this.current_char && /\s/.test(this.current_char) && this.current_char !== '\n') {
       this.advance();
     }
   }
 
-  // 跳过注释
+  // Skip comments
   skipComment() {
     if (this.current_char === '/' && this.peek() === '/') {
-      // 单行注释
+      // Single-line comment
       while (this.current_char && this.current_char !== '\n') {
         this.advance();
       }
     } else if (this.current_char === '/' && this.peek() === '*') {
-      // 多行注释
+      // Multi-line comment
       this.advance(); // skip /
       this.advance(); // skip *
       while (this.current_char) {
@@ -143,7 +143,7 @@ export class Lexer {
     }
   }
 
-  // 查看下一个字符但不移动位置
+  // Peek at the next character without advancing
   peek() {
     const peek_pos = this.position + 1;
     if (peek_pos >= this.input.length) {
@@ -152,14 +152,14 @@ export class Lexer {
     return this.input[peek_pos];
   }
 
-  // 读取数字
+  // Read a number
   readNumber() {
     let result = '';
     let hasDot = false;
 
     while (this.current_char && (/\d/.test(this.current_char) || this.current_char === '.')) {
       if (this.current_char === '.') {
-        if (hasDot) break; // 第二个点，停止
+        if (hasDot) break; // Second dot, stop
         hasDot = true;
       }
       result += this.current_char;
@@ -169,15 +169,15 @@ export class Lexer {
     return hasDot ? parseFloat(result) : parseInt(result);
   }
 
-  // 读取字符串
+  // Read a string
   readString(quote) {
     let result = '';
-    this.advance(); // 跳过开始的引号
+    this.advance(); // Skip opening quote
 
     while (this.current_char && this.current_char !== quote) {
       if (this.current_char === '\\') {
         this.advance();
-        // 处理转义字符
+        // Handle escape characters
         switch (this.current_char) {
           case 'n': result += '\n'; break;
           case 't': result += '\t'; break;
@@ -194,13 +194,13 @@ export class Lexer {
     }
 
     if (this.current_char === quote) {
-      this.advance(); // 跳过结束的引号
+      this.advance(); // Skip closing quote
     }
 
     return result;
   }
 
-  // 读取标识符
+  // Read an identifier
   readIdentifier() {
     let result = '';
 
@@ -213,42 +213,42 @@ export class Lexer {
     return result;
   }
 
-  // 获取下一个 token
+  // Get the next token
   getNextToken() {
     while (this.current_char) {
       const line = this.line;
       const column = this.column;
 
-      // 跳过空白字符
+      // Skip whitespace characters
       if (/\s/.test(this.current_char) && this.current_char !== '\n') {
         this.skipWhitespace();
         continue;
       }
 
-      // 换行符
+      // Newline
       if (this.current_char === '\n') {
         this.advance();
         return new Token(TokenType.NEWLINE, '\n', line, column);
       }
 
-      // 注释
+      // Comment
       if (this.current_char === '/' && (this.peek() === '/' || this.peek() === '*')) {
         this.skipComment();
         continue;
       }
 
-      // 数字
+      // Number
       if (/\d/.test(this.current_char)) {
         return new Token(TokenType.NUMBER, this.readNumber(), line, column);
       }
 
-      // 字符串
+      // String
       if (this.current_char === '"' || this.current_char === "'") {
         const quote = this.current_char;
         return new Token(TokenType.STRING, this.readString(quote), line, column);
       }
 
-      // 标识符和关键字
+      // Identifiers and keywords
       if (/[a-zA-Z_$]/.test(this.current_char)) {
         const identifier = this.readIdentifier();
         const tokenType = this.keywords[identifier] || TokenType.IDENTIFIER;
@@ -256,7 +256,7 @@ export class Lexer {
         return new Token(tokenType, value, line, column);
       }
 
-      // 双字符运算符
+      // Two-character operators
       if (this.current_char === '=' && this.peek() === '=') {
         this.advance();
         this.advance();
@@ -281,7 +281,7 @@ export class Lexer {
         return new Token(TokenType.GREATER_THAN_EQUAL, '>=', line, column);
       }
 
-      // 单字符 token
+      // Single-character tokens
       const char = this.current_char;
       this.advance();
 
@@ -312,7 +312,7 @@ export class Lexer {
     return new Token(TokenType.EOF, null, this.line, this.column);
   }
 
-  // 获取所有 tokens
+  // Get all tokens
   tokenize() {
     const tokens = [];
     let token = this.getNextToken();
@@ -322,7 +322,7 @@ export class Lexer {
       token = this.getNextToken();
     }
 
-    tokens.push(token); // 添加 EOF token
+    tokens.push(token); // Append EOF token
     return tokens;
   }
 }

@@ -1,8 +1,8 @@
 /**
- * 抽象语法树 (AST) 节点定义
+ * Abstract Syntax Tree (AST) node definitions
  */
 
-// 基础 AST 节点类
+// Base AST node class
 export class ASTNode {
   constructor(type) {
     this.type = type;
@@ -13,15 +13,15 @@ export class ASTNode {
   }
 }
 
-// 程序节点 - 根节点
+// Program node - root of the AST
 export class Program extends ASTNode {
   constructor(body = []) {
     super('Program');
-    this.body = body; // 语句列表
+    this.body = body; // list of statements
   }
 }
 
-// 字面量节点
+// Literal node
 export class Literal extends ASTNode {
   constructor(value, raw = null) {
     super('Literal');
@@ -30,7 +30,7 @@ export class Literal extends ASTNode {
   }
 }
 
-// 标识符节点
+// Identifier node
 export class Identifier extends ASTNode {
   constructor(name) {
     super('Identifier');
@@ -38,102 +38,102 @@ export class Identifier extends ASTNode {
   }
 }
 
-// 二元表达式节点
+// Binary expression node
 export class BinaryExpression extends ASTNode {
   constructor(operator, left, right) {
     super('BinaryExpression');
-    this.operator = operator; // +, -, *, /, ==, !=, <, > 等
+    this.operator = operator; // +, -, *, /, ==, !=, <, >, etc.
     this.left = left;
     this.right = right;
   }
 }
 
-// 一元表达式节点
+// Unary expression node
 export class UnaryExpression extends ASTNode {
   constructor(operator, argument, prefix = true) {
     super('UnaryExpression');
-    this.operator = operator; // -, +, ! 等
+    this.operator = operator; // -, +, !, etc.
     this.argument = argument;
     this.prefix = prefix;
   }
 }
 
-// 赋值表达式节点
+// Assignment expression node
 export class AssignmentExpression extends ASTNode {
   constructor(operator, left, right) {
     super('AssignmentExpression');
-    this.operator = operator; // =, +=, -= 等
+    this.operator = operator; // =, +=, -=, etc.
     this.left = left;
     this.right = right;
   }
 }
 
-// 调用表达式节点
+// Call expression node
 export class CallExpression extends ASTNode {
   constructor(callee, args = []) {
     super('CallExpression');
-    this.callee = callee; // 被调用的函数
-    this.arguments = args; // 参数列表
+    this.callee = callee; // function being called
+    this.arguments = args; // argument list
   }
 }
 
-// 成员表达式节点 (对象属性访问)
+// Member expression node (property access)
 export class MemberExpression extends ASTNode {
   constructor(object, property, computed = false) {
     super('MemberExpression');
     this.object = object;
     this.property = property;
-    this.computed = computed; // true: obj[prop], false: obj.prop
+    this.computed = computed; // true: obj[prop]  false: obj.prop
   }
 }
 
-// 变量声明节点
+// Variable declaration node
 export class VariableDeclaration extends ASTNode {
   constructor(declarations, kind = 'var') {
     super('VariableDeclaration');
-    this.declarations = declarations; // VariableDeclarator 数组
+    this.declarations = declarations; // array of VariableDeclarator
     this.kind = kind; // 'var', 'let', 'const'
   }
 }
 
-// 变量声明器节点
+// Variable declarator node
 export class VariableDeclarator extends ASTNode {
   constructor(id, init = null) {
     super('VariableDeclarator');
-    this.id = id; // 变量名 (Identifier)
-    this.init = init; // 初始值表达式
+    this.id = id; // variable name (Identifier)
+    this.init = init; // initializer expression
   }
 }
 
-// 函数声明节点
+// Function declaration node
 export class FunctionDeclaration extends ASTNode {
   constructor(id, params = [], body) {
     super('FunctionDeclaration');
-    this.id = id; // 函数名 (Identifier)
-    this.params = params; // 参数列表 (Identifier 数组)
-    this.body = body; // 函数体 (BlockStatement)
+    this.id = id; // function name (Identifier)
+    this.params = params; // parameter list (array of Identifier)
+    this.body = body; // function body (BlockStatement)
   }
 }
 
-// 函数表达式节点
+// Function expression node
 export class FunctionExpression extends ASTNode {
   constructor(id, params = [], body) {
     super('FunctionExpression');
-    this.id = id; // 函数名 (Identifier 或 null)
-    this.params = params; // 参数列表
-    this.body = body; // 函数体
+    this.id = id; // function name (Identifier or null)
+    this.params = params; // parameter list
+    this.body = body; // function body
   }
 }
 
-// 块语句节点
+// Block statement node
 export class BlockStatement extends ASTNode {
   constructor(body = []) {
     super('BlockStatement');
-    this.body = body; // 语句列表
+    this.body = body; // list of statements
   }
 }
 
-// 表达式语句节点
+// Expression statement node
 export class ExpressionStatement extends ASTNode {
   constructor(expression) {
     super('ExpressionStatement');
@@ -141,89 +141,89 @@ export class ExpressionStatement extends ASTNode {
   }
 }
 
-// 返回语句节点
+// Return statement node
 export class ReturnStatement extends ASTNode {
   constructor(argument = null) {
     super('ReturnStatement');
-    this.argument = argument; // 返回值表达式
+    this.argument = argument; // return value expression
   }
 }
 
-// if 语句节点
+// If statement node
 export class IfStatement extends ASTNode {
   constructor(test, consequent, alternate = null) {
     super('IfStatement');
-    this.test = test; // 条件表达式
-    this.consequent = consequent; // if 分支
-    this.alternate = alternate; // else 分支
+    this.test = test; // condition expression
+    this.consequent = consequent; // if branch
+    this.alternate = alternate; // else branch
   }
 }
 
-// while 语句节点
+// While statement node
 export class WhileStatement extends ASTNode {
   constructor(test, body) {
     super('WhileStatement');
-    this.test = test; // 条件表达式
-    this.body = body; // 循环体
+    this.test = test; // condition expression
+    this.body = body; // loop body
   }
 }
 
-// for 语句节点
+// For statement node
 export class ForStatement extends ASTNode {
   constructor(init, test, update, body) {
     super('ForStatement');
-    this.init = init; // 初始化表达式
-    this.test = test; // 条件表达式
-    this.update = update; // 更新表达式
-    this.body = body; // 循环体
+    this.init = init; // initializer expression
+    this.test = test; // condition expression
+    this.update = update; // update expression
+    this.body = body; // loop body
   }
 }
 
-// 数组表达式节点
+// Array expression node
 export class ArrayExpression extends ASTNode {
   constructor(elements = []) {
     super('ArrayExpression');
-    this.elements = elements; // 数组元素列表
+    this.elements = elements; // array element list
   }
 }
 
-// 对象表达式节点
+// Object expression node
 export class ObjectExpression extends ASTNode {
   constructor(properties = []) {
     super('ObjectExpression');
-    this.properties = properties; // 属性列表
+    this.properties = properties; // property list
   }
 }
 
-// 对象属性节点
+// Object property node
 export class Property extends ASTNode {
   constructor(key, value, kind = 'init') {
     super('Property');
-    this.key = key; // 属性名
-    this.value = value; // 属性值
+    this.key = key; // property key
+    this.value = value; // property value
     this.kind = kind; // 'init', 'get', 'set'
   }
 }
 
-// 空语句节点
+// Empty statement node
 export class EmptyStatement extends ASTNode {
   constructor() {
     super('EmptyStatement');
   }
 }
 
-// AST 工具函数
+// AST utility functions
 export class ASTUtils {
-  // 深度优先遍历 AST
+  // Depth-first traversal of the AST
   static traverse(node, visitor) {
     if (!node) return;
 
-    // 访问当前节点
+    // Visit current node
     if (visitor.enter) {
       visitor.enter(node);
     }
 
-    // 递归访问子节点
+    // Recursively visit child nodes
     for (const key in node) {
       if (key === 'type') continue;
 
@@ -239,18 +239,18 @@ export class ASTUtils {
       }
     }
 
-    // 离开当前节点
+    // Leave current node
     if (visitor.exit) {
       visitor.exit(node);
     }
   }
 
-  // 将 AST 转换为 JSON 字符串
+  // Serialize the AST to a JSON string
   static toJSON(node, indent = 2) {
     return JSON.stringify(node, null, indent);
   }
 
-  // 简单的 AST 打印函数
+  // Simple AST pretty-printer
   static print(node, indent = 0) {
     if (!node) return '';
 
@@ -267,7 +267,7 @@ export class ASTUtils {
 
     result += '\n';
 
-    // 递归打印子节点
+    // Recursively print child nodes
     for (const key in node) {
       if (key === 'type') continue;
 
