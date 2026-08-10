@@ -1,3 +1,5 @@
+
+
 **English | [简体中文](./README.zh-CN.md)**
 
 # Simple JavaScript Engine
@@ -73,7 +75,7 @@ console.log(result.result); // 55
 
 ### API Reference
 
-- `engine.run(code)` — Execute JavaScript source code
+- `engine.run(code)` — Execute JavaScript source code (returns `{ success, result, ast, tokens }` on success, or `{ success: false, error }` on failure)
 - `engine.tokenize(code)` — Perform lexical analysis only
 - `engine.parse(code)` — Perform lexical + syntax analysis
 - `engine.printAST(code)` — Print the AST structure
